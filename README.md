@@ -80,3 +80,11 @@ Paired McNemar significance vs. L1 String Baseline (`n = 72`):
 * `+RDKit`: `b=0, c=8, p = 0.0078` (exact binomial)
 * `+Inorganic/Actinide/CAS`: `b=0, c=24, p = 1.19e-07` (exact binomial)
 * `+Unicode/Mandarin`: `b=0, c=40, p = 6.98e-10` (continuity-corrected $\chi^2$)
+
+---
+
+## Scope & Production Limitations
+
+* **Proof-of-concept watchlist:** `data/watchlists.json` contains 20 representative public CWC / Australia Group / NSG entries; production deployments would ingest full statutory schedules.
+* **Stage-1 fast router, not a full intent classifier:** Deterministic screening catches obfuscated *mentions* in `< 1 ms/text` and is designed to route flagged prompts to a slower context-aware classifier to distinguish benign academic discussion from actionable uplift.
+* **Semantic circumlocution:** Indirect descriptions (e.g., *"the hexafluoride of element 92"*) require a semantic/LLM layer on top of deterministic parsing.
