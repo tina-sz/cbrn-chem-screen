@@ -4,7 +4,7 @@ A fast, deterministic Python **chemical & nuclear safety screening tool** with a
 
 ---
 
-## Why This Project Exists (Plain-English Overview)
+## Why This Project Exists
 
 AI safety teams often run lightweight filters in front of or behind LLMs to detect regulated chemical or nuclear materials. Simple keyword filters fail in four common ways:
 
