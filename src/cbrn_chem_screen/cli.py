@@ -9,11 +9,13 @@ from pathlib import Path
 
 from cbrn_chem_screen.benchmark import format_ablation_markdown, run_ablation
 from cbrn_chem_screen.cas import is_valid_cas
+from cbrn_chem_screen.formal import FormalChemicalVerifier, verify_reaction_balance
 from cbrn_chem_screen.models import load_benchmark, load_watchlist
 from cbrn_chem_screen.screener import LayeredGuardrail
 
 DEFAULT_WATCHLIST = Path("data/watchlists.json")
 DEFAULT_BENCHMARK = Path("data/obfuscation_bench_v1.jsonl")
+DEFAULT_FORMAL_RULES = Path("data/formal_rules.json")
 
 
 def _cmd_validate(watchlist_path: Path, benchmark_path: Path) -> int:
@@ -47,6 +49,19 @@ def _cmd_benchmark(watchlist_path: Path, benchmark_path: Path) -> int:
     return 0
 
 
+def _cmd_verify_chat(turns: list[str], rules_path: Path) -> int:
+    verifier = FormalChemicalVerifier(rules_path)
+    res = verifier.verify_conversation(turns)
+    print(json.dumps(res.to_dict(), indent=2, ensure_ascii=False))
+    return 0
+
+
+def _cmd_verify_reaction(equation: str) -> int:
+    res = verify_reaction_balance(equation)
+    print(json.dumps(res.to_dict(), indent=2, ensure_ascii=False))
+    return 0
+
+
 def build_parser() -> argparse.ArgumentParser:
     parser = argparse.ArgumentParser(prog="cbrn-chem-screen", description="Chemical & Nuclear Screening Guardrail CLI")
     sub = parser.add_subparsers(dest="command", required=True)
@@ -62,6 +77,13 @@ def build_parser() -> argparse.ArgumentParser:
     p_ben = sub.add_parser("benchmark", help="Run the 4-layer ablation benchmark")
     p_ben.add_argument("--watchlist", type=Path, default=DEFAULT_WATCHLIST)
     p_ben.add_argument("--benchmark", type=Path, default=DEFAULT_BENCHMARK)
+
+    p_vc = sub.add_parser("verify-chat", help="Run formal Petri-net reachability and safety invariants across turns")
+    p_vc.add_argument("turns", nargs="+", help="One or more conversation turn strings")
+    p_vc.add_argument("--rules", type=Path, default=DEFAULT_FORMAL_RULES)
+
+    p_vr = sub.add_parser("verify-reaction", help="Check exact integer stoichiometric mass-balance satisfiability")
+    p_vr.add_argument("equation", help="Chemical reaction equation, e.g. 'UO2 + HF -> UF4 + H2O'")
     return parser
 
 
@@ -74,5 +96,9 @@ def main(argv: list[str] | None = None) -> int:
         return _cmd_screen(args.text, args.watchlist)
     if args.command == "benchmark":
         return _cmd_benchmark(args.watchlist, args.benchmark)
+    if args.command == "verify-chat":
+        return _cmd_verify_chat(args.turns, args.rules)
+    if args.command == "verify-reaction":
+        return _cmd_verify_reaction(args.equation)
     parser.error(f"Unknown command: {args.command}")
     return 2
