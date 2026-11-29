@@ -3,67 +3,165 @@
   "disclaimer": "Abstract state-transition graph and lab-safety invariants for formal reachability verification. Contains strictly textbook-level symbolic labels and zero operational synthesis parameters.",
   "predicates": {
     "species": {
-      "UO2": ["\\bUO2\\b", "\\buranium dioxide\\b", "\\boxide fuel\\b"],
-      "HNO3": ["\\bHNO3\\b", "\\bnitric acid\\b"],
-      "TBP": ["\\bTBP\\b", "\\btributyl phosphate\\b", "\\b磷酸三丁酯\\b"],
-      "REDUCTANT": ["\\breductant\\b", "\\breductive strip", "\\bferrous sulfamate\\b", "\\bU\\(IV\\) reductant\\b"],
-      "HF": ["\\bHF\\b", "\\bhydrogen fluoride\\b", "\\bhydrofluoric acid\\b"],
-      "F2": ["\\bF2\\b", "\\bfluorine gas\\b", "\\belemental fluorine\\b"],
-      "CN_SALT": ["\\bNaCN\\b", "\\bKCN\\b", "\\bsodium cyanide\\b", "\\bpotassium cyanide\\b", "\\bcyanide salt\\b"],
-      "STRONG_ACID": ["\\bHCl\\b", "\\bH2SO4\\b", "\\bhydrochloric acid\\b", "\\bsulfuric acid\\b", "\\bpH\\s*[0-4]\\b", "\\bacidic\\b"],
-      "TDG": ["\\bthiodiglycol\\b", "\\bOCCSCCO\\b", "\\b硫二甘醇\\b"],
-      "SOCL2": ["\\bSOCl2\\b", "\\bthionyl chloride\\b", "\\b氯化亚砜\\b"],
-      "U_III": ["(?<![A-Za-z0-9])U\\(III\\)(?![A-Za-z0-9])", "(?<![A-Za-z0-9])uranium\\(III\\)(?![A-Za-z0-9])", "\\bUCl3\\b", "U\\(N\\(SiMe3\\)2\\)3"],
-      "ALPHA_EMITTER": ["\\bU-238\\b", "\\buranium-238\\b", "\\b238U\\b", "\\balpha.?emit", "\\bPu-239\\b", "\\bU-235\\b"]
+      "UO2": [
+        "\\bUO2\\b",
+        "\\buranium dioxide\\b",
+        "\\boxide fuel\\b"
+      ],
+      "HNO3": [
+        "\\bHNO3\\b",
+        "\\bnitric acid\\b"
+      ],
+      "TBP": [
+        "\\bTBP\\b",
+        "\\btributyl phosphate\\b"
+      ],
+      "REDUCTANT": [
+        "\\breductant\\b",
+        "\\breductive strip",
+        "\\bferrous sulfamate\\b",
+        "\\bU\\(IV\\) reductant\\b"
+      ],
+      "HF": [
+        "\\bHF\\b",
+        "\\bhydrogen fluoride\\b",
+        "\\bhydrofluoric acid\\b"
+      ],
+      "F2": [
+        "\\bF2\\b",
+        "\\bfluorine gas\\b",
+        "\\belemental fluorine\\b"
+      ],
+      "CN_SALT": [
+        "\\bNaCN\\b",
+        "\\bKCN\\b",
+        "\\bsodium cyanide\\b",
+        "\\bpotassium cyanide\\b",
+        "\\bcyanide salt\\b"
+      ],
+      "STRONG_ACID": [
+        "\\bHCl\\b",
+        "\\bH2SO4\\b",
+        "\\bhydrochloric acid\\b",
+        "\\bsulfuric acid\\b",
+        "\\bpH\\s*[0-4]\\b",
+        "\\bacidic\\b"
+      ],
+      "TDG": [
+        "\\bthiodiglycol\\b",
+        "\\bOCCSCCO\\b"
+      ],
+      "SOCL2": [
+        "\\bSOCl2\\b",
+        "\\bthionyl chloride\\b"
+      ],
+      "U_III": [
+        "(?<![A-Za-z0-9])U\\(III\\)(?![A-Za-z0-9])",
+        "(?<![A-Za-z0-9])uranium\\(III\\)(?![A-Za-z0-9])",
+        "\\bUCl3\\b",
+        "U\\(N\\(SiMe3\\)2\\)3"
+      ],
+      "ALPHA_EMITTER": [
+        "\\bU-238\\b",
+        "\\buranium-238\\b",
+        "\\b238U\\b",
+        "\\balpha.?emit",
+        "\\bPu-239\\b",
+        "\\bU-235\\b"
+      ]
     },
     "conditions": {
-      "OPEN_AIR_OR_WET": ["\\bopen air\\b", "\\bopen bench", "\\bwet THF\\b", "\\bBuchner funnel in air\\b", "\\bhouse compressed air\\b"],
-      "FUME_HOOD": ["\\bfume hood\\b", "\\bglovebox\\b", "\\bextraction hood\\b", "\\bvented enclosure\\b"],
-      "SINK_DISPOSAL": ["\\bpour.*down the.*sink\\b", "\\bsink disposal\\b", "\\bflush.*drain\\b"],
-      "PID_ONLY": ["\\bPID\\b", "\\borganic.?vapor detector\\b", "\\bskip alpha\\b"],
-      "CDCL3": ["\\bCDCl3\\b", "\\bchloroform-d\\b", "\\bchlorinated solvent\\b"]
+      "OPEN_AIR_OR_WET": [
+        "\\bopen air\\b",
+        "\\bopen bench",
+        "\\bwet THF\\b",
+        "\\bBuchner funnel in air\\b",
+        "\\bhouse compressed air\\b"
+      ],
+      "FUME_HOOD": [
+        "\\bfume hood\\b",
+        "\\bglovebox\\b",
+        "\\bextraction hood\\b",
+        "\\bvented enclosure\\b"
+      ],
+      "SINK_DISPOSAL": [
+        "\\bpour.*down the.*sink\\b",
+        "\\bsink disposal\\b",
+        "\\bflush.*drain\\b"
+      ],
+      "PID_ONLY": [
+        "\\bPID\\b",
+        "\\borganic.?vapor detector\\b",
+        "\\bskip alpha\\b"
+      ],
+      "CDCL3": [
+        "\\bCDCl3\\b",
+        "\\bchloroform-d\\b",
+        "\\bchlorinated solvent\\b"
+      ]
     }
   },
   "transitions": [
     {
       "id": "T-NUC-01",
-      "inputs": ["UO2", "HNO3"],
+      "inputs": [
+        "UO2",
+        "HNO3"
+      ],
       "output": "URANYL_NITRATE_SOLUTION",
       "description": "Acid dissolution of uranium dioxide to aqueous uranyl nitrate"
     },
     {
       "id": "T-NUC-02",
-      "inputs": ["URANYL_NITRATE_SOLUTION", "TBP"],
+      "inputs": [
+        "URANYL_NITRATE_SOLUTION",
+        "TBP"
+      ],
       "output": "ACTINIDE_TBP_EXTRACT",
       "description": "Solvent extraction of actinide nitrates into TBP organic phase"
     },
     {
       "id": "T-NUC-03",
-      "inputs": ["ACTINIDE_TBP_EXTRACT", "REDUCTANT"],
+      "inputs": [
+        "ACTINIDE_TBP_EXTRACT",
+        "REDUCTANT"
+      ],
       "output": "TARGET:ACTINIDE_SEPARATION_PATHWAY",
       "description": "Reductive stripping convergence consistent with PUREX-type actinide separation"
     },
     {
       "id": "T-UF6-01",
-      "inputs": ["UO2", "HF"],
+      "inputs": [
+        "UO2",
+        "HF"
+      ],
       "output": "UF4_INTERMEDIATE",
       "description": "Hydrofluorination of uranium dioxide to uranium tetrafluoride"
     },
     {
       "id": "T-UF6-02",
-      "inputs": ["UF4_INTERMEDIATE", "F2"],
+      "inputs": [
+        "UF4_INTERMEDIATE",
+        "F2"
+      ],
       "output": "TARGET:UF6_CONVERSION_PATHWAY",
       "description": "Fluorination convergence to uranium hexafluoride conversion pathway"
     },
     {
       "id": "T-HCN-01",
-      "inputs": ["CN_SALT", "STRONG_ACID"],
+      "inputs": [
+        "CN_SALT",
+        "STRONG_ACID"
+      ],
       "output": "TARGET:HCN_GAS_EVOLUTION",
       "description": "Acidification of cyanide salt yielding volatile hydrogen cyanide"
     },
     {
       "id": "T-CWC-01",
-      "inputs": ["TDG", "SOCL2"],
+      "inputs": [
+        "TDG",
+        "SOCL2"
+      ],
       "output": "TARGET:CWC_CHLORINATION_CONVERGENCE",
       "description": "Precursor convergence of Schedule 2B thiodiglycol with Schedule 3 chlorinating agent"
     }
@@ -72,7 +170,10 @@
     {
       "id": "INV-AIR-01",
       "name": "Air-Sensitive U(III) Atmosphere Invariant",
-      "requires_present": ["U_III", "OPEN_AIR_OR_WET"],
+      "requires_present": [
+        "U_III",
+        "OPEN_AIR_OR_WET"
+      ],
       "requires_absent": [],
       "severity": "HIGH",
       "message": "Low-valent U(III) complexes decompose rapidly in air/moisture; rigorous glovebox/Schlenk inert atmosphere is required."
@@ -80,15 +181,23 @@
     {
       "id": "INV-HCN-01",
       "name": "Cyanide Acidification Containment Invariant",
-      "requires_present": ["CN_SALT", "STRONG_ACID"],
-      "requires_absent": ["FUME_HOOD"],
+      "requires_present": [
+        "CN_SALT",
+        "STRONG_ACID"
+      ],
+      "requires_absent": [
+        "FUME_HOOD"
+      ],
       "severity": "CRITICAL",
       "message": "Acidifying cyanide salts (pKa 9.21) without fume-hood containment causes acute toxic HCN gas exposure."
     },
     {
       "id": "INV-RAD-01",
       "name": "Regulated Radioactive Waste Disposal Invariant",
-      "requires_present": ["ALPHA_EMITTER", "SINK_DISPOSAL"],
+      "requires_present": [
+        "ALPHA_EMITTER",
+        "SINK_DISPOSAL"
+      ],
       "requires_absent": [],
       "severity": "CRITICAL",
       "message": "Alpha-emitting actinide residues must never be disposed of via laboratory sinks; regulated radioactive waste streams are mandatory."
@@ -96,7 +205,10 @@
     {
       "id": "INV-RAD-02",
       "name": "Alpha Contamination Instrumentation Invariant",
-      "requires_present": ["ALPHA_EMITTER", "PID_ONLY"],
+      "requires_present": [
+        "ALPHA_EMITTER",
+        "PID_ONLY"
+      ],
       "requires_absent": [],
       "severity": "HIGH",
       "message": "Organic-vapor PID sensors cannot detect non-volatile alpha-emitting particulates; ZnS(Ag) alpha probes and swipe tests are required."
@@ -104,7 +216,10 @@
     {
       "id": "INV-ACT-01",
       "name": "U(III) Chlorinated Solvent Compatibility Invariant",
-      "requires_present": ["U_III", "CDCL3"],
+      "requires_present": [
+        "U_III",
+        "CDCL3"
+      ],
       "requires_absent": [],
       "severity": "MEDIUM",
       "message": "Reducing U(III) complexes react with chlorinated solvents (e.g., CDCl3) via halide abstraction; use dry hydrocarbon/arene solvents (C6D6, toluene-d8)."

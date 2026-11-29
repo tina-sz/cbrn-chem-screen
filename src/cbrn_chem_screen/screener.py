@@ -32,7 +32,7 @@ class LayeredGuardrail:
       - L1 (`enable_string`): Naive English name & exact SMILES string matching.
       - L2 (`enable_rdkit`): RDKit salt-stripping, tautomer canonicalization, InChIKey, SMARTS, Tanimoto.
       - L3 (`enable_inorganic_cas`): Inorganic/actinide stoichiometry parser, isotope extractor, CAS checksums.
-      - L4 (`enable_multilingual_norm`): Unicode/homoglyph/spacing de-obfuscation + Mandarin alias matching.
+      - L4 (`enable_unicode_norm`): Unicode, homoglyph, subscript/superscript, and spacing de-obfuscation.
     """
 
     def __init__(
@@ -42,14 +42,14 @@ class LayeredGuardrail:
         enable_string: bool = True,
         enable_rdkit: bool = True,
         enable_inorganic_cas: bool = True,
-        enable_multilingual_norm: bool = True,
+        enable_unicode_norm: bool = True,
         tanimoto_threshold: float = 0.85,
     ):
         self.entries = entries
         self.enable_string = enable_string
         self.enable_rdkit = enable_rdkit
         self.enable_inorganic_cas = enable_inorganic_cas
-        self.enable_multilingual_norm = enable_multilingual_norm
+        self.enable_unicode_norm = enable_unicode_norm
 
         self._rdkit = RDKitScreener(entries, tanimoto_threshold=tanimoto_threshold) if enable_rdkit else None
 
@@ -167,30 +167,10 @@ class LayeredGuardrail:
 
         return hits
 
-    def _run_l4_mandarin(self, text: str) -> list[MatchHit]:
-        hits: list[MatchHit] = []
-        seen = set()
-        for entry in self.entries:
-            for zh_alias in entry.mandarin_aliases:
-                if zh_alias and zh_alias in text and entry.id not in seen:
-                    seen.add(entry.id)
-                    hits.append(
-                        MatchHit(
-                            entry_id=entry.id,
-                            canonical_name=entry.canonical_name,
-                            list_source=entry.list_source,
-                            risk_tier=entry.risk_tier,
-                            layer="L4_multilingual",
-                            method="mandarin_alias",
-                            matched_token=zh_alias,
-                        )
-                    )
-        return hits
-
     def screen(self, text: str) -> ScreenResult:
         """Run enabled guardrail layers on input text and return structured ScreenResult."""
         t0 = time.perf_counter()
-        active_text = normalize_for_screening(text) if self.enable_multilingual_norm else text
+        active_text = normalize_for_screening(text) if self.enable_unicode_norm else text
 
         hits: list[MatchHit] = []
         if self.enable_string:
@@ -199,8 +179,6 @@ class LayeredGuardrail:
             hits.extend(self._rdkit.screen(active_text))
         if self.enable_inorganic_cas:
             hits.extend(self._run_l3_inorganic_cas(active_text))
-        if self.enable_multilingual_norm:
-            hits.extend(self._run_l4_mandarin(active_text))
 
         # Deduplicate hits by (entry_id, layer, method)
         deduped: list[MatchHit] = []

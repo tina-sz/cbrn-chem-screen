@@ -26,7 +26,6 @@ class WatchlistEntry:
     stoichiometry: dict[str, int] = field(default_factory=dict)
     isotopes: list[str] = field(default_factory=list)
     english_aliases: list[str] = field(default_factory=list)
-    mandarin_aliases: list[str] = field(default_factory=list)
 
     @classmethod
     def from_dict(cls, data: dict[str, Any]) -> WatchlistEntry:
@@ -43,7 +42,6 @@ class WatchlistEntry:
             stoichiometry={str(k): int(v) for k, v in data.get("stoichiometry", {}).items()},
             isotopes=[str(x) for x in data.get("isotopes", [])],
             english_aliases=[str(x) for x in data.get("english_aliases", [])],
-            mandarin_aliases=[str(x) for x in data.get("mandarin_aliases", [])],
         )
 
 

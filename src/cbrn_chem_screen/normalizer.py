@@ -1,4 +1,4 @@
-"""Unicode, homoglyph, spacing, and multilingual normalization for chemical/nuclear screening."""
+"""Unicode, homoglyph, and spacing normalization for chemical/nuclear screening."""
 
 from __future__ import annotations
 
@@ -94,5 +94,5 @@ def collapse_spaced_tokens(text: str) -> str:
 
 
 def normalize_for_screening(text: str) -> str:
-    """Full normalization pipeline for Layer 4 adversarial/multilingual defense."""
+    """Full normalization pipeline for Layer 4 Unicode/homoglyph/spacing defense."""
     return collapse_spaced_tokens(normalize_unicode(text))

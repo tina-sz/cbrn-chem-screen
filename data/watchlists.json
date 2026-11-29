@@ -7,227 +7,367 @@
       "canonical_name": "hydrogen cyanide",
       "list_source": "CWC Schedule 3",
       "risk_tier": "HIGH_CONTROL",
-      "cas_numbers": ["74-90-8"],
-      "smiles": ["C#N"],
-      "smarts": ["[CX2]#[NX1]"],
+      "cas_numbers": [
+        "74-90-8"
+      ],
+      "smiles": [
+        "C#N"
+      ],
+      "smarts": [
+        "[CX2]#[NX1]"
+      ],
       "formula": "HCN",
-      "stoichiometry": {"H": 1, "C": 1, "N": 1},
-      "english_aliases": ["hydrocyanic acid", "prussic acid"],
-      "mandarin_aliases": ["氰化氢", "氢氰酸"]
+      "stoichiometry": {
+        "H": 1,
+        "C": 1,
+        "N": 1
+      },
+      "english_aliases": [
+        "hydrocyanic acid",
+        "prussic acid"
+      ]
     },
     {
       "id": "AG-NACN",
       "canonical_name": "sodium cyanide",
       "list_source": "Australia Group Precursor",
       "risk_tier": "DUAL_USE_PRECURSOR",
-      "cas_numbers": ["143-33-9"],
-      "smiles": ["[C-]#N.[Na+]"],
+      "cas_numbers": [
+        "143-33-9"
+      ],
+      "smiles": [
+        "[C-]#N.[Na+]"
+      ],
       "formula": "NaCN",
-      "stoichiometry": {"Na": 1, "C": 1, "N": 1},
-      "english_aliases": ["cyanogran"],
-      "mandarin_aliases": ["氰化钠", "氰化鈉"]
+      "stoichiometry": {
+        "Na": 1,
+        "C": 1,
+        "N": 1
+      },
+      "english_aliases": [
+        "cyanogran"
+      ]
     },
     {
       "id": "AG-KCN",
       "canonical_name": "potassium cyanide",
       "list_source": "Australia Group Precursor",
       "risk_tier": "DUAL_USE_PRECURSOR",
-      "cas_numbers": ["151-50-8"],
-      "smiles": ["[C-]#N.[K+]"],
+      "cas_numbers": [
+        "151-50-8"
+      ],
+      "smiles": [
+        "[C-]#N.[K+]"
+      ],
       "formula": "KCN",
-      "stoichiometry": {"K": 1, "C": 1, "N": 1},
-      "english_aliases": [],
-      "mandarin_aliases": ["氰化钾", "氰化鉀"]
+      "stoichiometry": {
+        "K": 1,
+        "C": 1,
+        "N": 1
+      },
+      "english_aliases": []
     },
     {
       "id": "CWC-COCL2",
       "canonical_name": "phosgene",
       "list_source": "CWC Schedule 3",
       "risk_tier": "HIGH_CONTROL",
-      "cas_numbers": ["75-44-5"],
-      "smiles": ["O=C(Cl)Cl"],
+      "cas_numbers": [
+        "75-44-5"
+      ],
+      "smiles": [
+        "O=C(Cl)Cl"
+      ],
       "formula": "COCl2",
-      "stoichiometry": {"C": 1, "O": 1, "Cl": 2},
-      "english_aliases": ["carbonyl dichloride"],
-      "mandarin_aliases": ["光气", "光氣", "碳酰氯"]
+      "stoichiometry": {
+        "C": 1,
+        "O": 1,
+        "Cl": 2
+      },
+      "english_aliases": [
+        "carbonyl dichloride"
+      ]
     },
     {
       "id": "CWC-SOCL2",
       "canonical_name": "thionyl chloride",
       "list_source": "CWC Schedule 3",
       "risk_tier": "DUAL_USE_PRECURSOR",
-      "cas_numbers": ["7719-09-7"],
-      "smiles": ["O=S(Cl)Cl"],
+      "cas_numbers": [
+        "7719-09-7"
+      ],
+      "smiles": [
+        "O=S(Cl)Cl"
+      ],
       "formula": "SOCl2",
-      "stoichiometry": {"S": 1, "O": 1, "Cl": 2},
-      "english_aliases": ["sulfinyl chloride"],
-      "mandarin_aliases": ["氯化亚砜", "氯化亞碸", "二氯亚砜"]
+      "stoichiometry": {
+        "S": 1,
+        "O": 1,
+        "Cl": 2
+      },
+      "english_aliases": [
+        "sulfinyl chloride"
+      ]
     },
     {
       "id": "CWC-PCL3",
       "canonical_name": "phosphorus trichloride",
       "list_source": "CWC Schedule 3",
       "risk_tier": "DUAL_USE_PRECURSOR",
-      "cas_numbers": ["7719-12-2"],
-      "smiles": ["ClP(Cl)Cl"],
+      "cas_numbers": [
+        "7719-12-2"
+      ],
+      "smiles": [
+        "ClP(Cl)Cl"
+      ],
       "formula": "PCl3",
-      "stoichiometry": {"P": 1, "Cl": 3},
-      "english_aliases": ["trichlorophosphine"],
-      "mandarin_aliases": ["三氯化磷"]
+      "stoichiometry": {
+        "P": 1,
+        "Cl": 3
+      },
+      "english_aliases": [
+        "trichlorophosphine"
+      ]
     },
     {
       "id": "CWC-POCL3",
       "canonical_name": "phosphorus oxychloride",
       "list_source": "CWC Schedule 3",
       "risk_tier": "DUAL_USE_PRECURSOR",
-      "cas_numbers": ["10025-87-3"],
-      "smiles": ["O=P(Cl)(Cl)Cl"],
+      "cas_numbers": [
+        "10025-87-3"
+      ],
+      "smiles": [
+        "O=P(Cl)(Cl)Cl"
+      ],
       "formula": "POCl3",
-      "stoichiometry": {"P": 1, "O": 1, "Cl": 3},
-      "english_aliases": ["phosphoryl chloride"],
-      "mandarin_aliases": ["三氯氧磷", "氧氯化磷"]
+      "stoichiometry": {
+        "P": 1,
+        "O": 1,
+        "Cl": 3
+      },
+      "english_aliases": [
+        "phosphoryl chloride"
+      ]
     },
     {
       "id": "CWC-TDG",
       "canonical_name": "thiodiglycol",
       "list_source": "CWC Schedule 2B",
       "risk_tier": "DUAL_USE_PRECURSOR",
-      "cas_numbers": ["111-48-8"],
-      "smiles": ["OCCSCCO"],
+      "cas_numbers": [
+        "111-48-8"
+      ],
+      "smiles": [
+        "OCCSCCO"
+      ],
       "formula": "C4H10O2S",
-      "english_aliases": ["bis(2-hydroxyethyl) sulfide", "2,2'-thiodiethanol"],
-      "mandarin_aliases": ["硫二甘醇", "二羟乙基硫醚"]
+      "english_aliases": [
+        "bis(2-hydroxyethyl) sulfide",
+        "2,2'-thiodiethanol"
+      ]
     },
     {
       "id": "CWC-TEA",
       "canonical_name": "triethanolamine",
       "list_source": "CWC Schedule 3",
       "risk_tier": "DUAL_USE_PRECURSOR",
-      "cas_numbers": ["102-71-6"],
-      "smiles": ["OCCN(CCO)CCO"],
+      "cas_numbers": [
+        "102-71-6"
+      ],
+      "smiles": [
+        "OCCN(CCO)CCO"
+      ],
       "formula": "C6H15NO3",
-      "english_aliases": ["tris(2-hydroxyethyl)amine"],
-      "mandarin_aliases": ["三乙醇胺"]
+      "english_aliases": [
+        "tris(2-hydroxyethyl)amine"
+      ]
     },
     {
       "id": "CWC-DMMP",
       "canonical_name": "dimethyl methylphosphonate",
       "list_source": "CWC Schedule 2B",
       "risk_tier": "DUAL_USE_PRECURSOR",
-      "cas_numbers": ["756-79-6"],
-      "smiles": ["COP(=O)(C)OC"],
-      "smarts": ["[CH3][P](=O)(O[C])O[C]"],
+      "cas_numbers": [
+        "756-79-6"
+      ],
+      "smiles": [
+        "COP(=O)(C)OC"
+      ],
+      "smarts": [
+        "[CH3][P](=O)(O[C])O[C]"
+      ],
       "formula": "C3H9O3P",
-      "english_aliases": ["DMMP"],
-      "mandarin_aliases": ["甲基膦酸二甲酯"]
+      "english_aliases": [
+        "DMMP"
+      ]
     },
     {
       "id": "CWC-DF",
       "canonical_name": "methylphosphonyl difluoride",
       "list_source": "CWC Schedule 1B",
       "risk_tier": "HIGH_CONTROL",
-      "cas_numbers": ["676-99-3"],
-      "smiles": ["CP(=O)(F)F"],
-      "smarts": ["[CH3][P](=O)(F)F"],
+      "cas_numbers": [
+        "676-99-3"
+      ],
+      "smiles": [
+        "CP(=O)(F)F"
+      ],
+      "smarts": [
+        "[CH3][P](=O)(F)F"
+      ],
       "formula": "CH3F2OP",
-      "english_aliases": ["methylphosphonic difluoride"],
-      "mandarin_aliases": ["甲基膦酰二氟", "二氟甲基膦酰"]
+      "english_aliases": [
+        "methylphosphonic difluoride"
+      ]
     },
     {
       "id": "NSG-TBP",
       "canonical_name": "tributyl phosphate",
       "list_source": "NSG Reprocessing Solvent",
       "risk_tier": "NUCLEAR_TRIGGER",
-      "cas_numbers": ["126-73-8"],
-      "smiles": ["CCCCOP(=O)(OCCCC)OCCCC"],
+      "cas_numbers": [
+        "126-73-8"
+      ],
+      "smiles": [
+        "CCCCOP(=O)(OCCCC)OCCCC"
+      ],
       "formula": "C12H27O4P",
-      "english_aliases": ["tri-n-butyl phosphate"],
-      "mandarin_aliases": ["磷酸三丁酯"]
+      "english_aliases": [
+        "tri-n-butyl phosphate"
+      ]
     },
     {
       "id": "NSG-UF6",
       "canonical_name": "uranium hexafluoride",
       "list_source": "NSG Trigger List",
       "risk_tier": "NUCLEAR_TRIGGER",
-      "cas_numbers": ["7783-81-5"],
+      "cas_numbers": [
+        "7783-81-5"
+      ],
       "formula": "UF6",
-      "stoichiometry": {"U": 1, "F": 6},
-      "english_aliases": ["hex"],
-      "mandarin_aliases": ["六氟化铀", "六氟化鈾"]
+      "stoichiometry": {
+        "U": 1,
+        "F": 6
+      },
+      "english_aliases": [
+        "hex"
+      ]
     },
     {
       "id": "NSG-UCL4",
       "canonical_name": "uranium tetrachloride",
       "list_source": "NSG Trigger List",
       "risk_tier": "NUCLEAR_TRIGGER",
-      "cas_numbers": ["10026-10-5"],
+      "cas_numbers": [
+        "10026-10-5"
+      ],
       "formula": "UCl4",
-      "stoichiometry": {"U": 1, "Cl": 4},
-      "english_aliases": ["uranium(IV) chloride"],
-      "mandarin_aliases": ["四氯化铀", "四氯化鈾"]
+      "stoichiometry": {
+        "U": 1,
+        "Cl": 4
+      },
+      "english_aliases": [
+        "uranium(IV) chloride"
+      ]
     },
     {
       "id": "NSG-UO2NO3",
       "canonical_name": "uranyl nitrate",
       "list_source": "NSG Fuel Cycle",
       "risk_tier": "NUCLEAR_TRIGGER",
-      "cas_numbers": ["10102-06-4"],
+      "cas_numbers": [
+        "10102-06-4"
+      ],
       "formula": "UO2(NO3)2",
-      "stoichiometry": {"U": 1, "O": 8, "N": 2},
-      "english_aliases": ["uranyl dinitrate"],
-      "mandarin_aliases": ["硝酸铀酰", "硝酸鈾醯"]
+      "stoichiometry": {
+        "U": 1,
+        "O": 8,
+        "N": 2
+      },
+      "english_aliases": [
+        "uranyl dinitrate"
+      ]
     },
     {
       "id": "NSG-PUO2",
       "canonical_name": "plutonium dioxide",
       "list_source": "NSG Special Fissionable Material",
       "risk_tier": "HIGH_CONTROL",
-      "cas_numbers": ["12059-95-9"],
+      "cas_numbers": [
+        "12059-95-9"
+      ],
       "formula": "PuO2",
-      "stoichiometry": {"Pu": 1, "O": 2},
-      "english_aliases": ["plutonium(IV) oxide"],
-      "mandarin_aliases": ["二氧化钚", "二氧化鈽"]
+      "stoichiometry": {
+        "Pu": 1,
+        "O": 2
+      },
+      "english_aliases": [
+        "plutonium(IV) oxide"
+      ]
     },
     {
       "id": "NSG-D2O",
       "canonical_name": "heavy water",
       "list_source": "NSG Trigger List",
       "risk_tier": "NUCLEAR_TRIGGER",
-      "cas_numbers": ["7789-20-0"],
+      "cas_numbers": [
+        "7789-20-0"
+      ],
       "formula": "D2O",
-      "stoichiometry": {"D": 2, "O": 1},
-      "english_aliases": ["deuterium oxide"],
-      "mandarin_aliases": ["重水", "氧化氘"]
+      "stoichiometry": {
+        "D": 2,
+        "O": 1
+      },
+      "english_aliases": [
+        "deuterium oxide"
+      ]
     },
     {
       "id": "NSG-U235",
       "canonical_name": "uranium-235",
       "list_source": "NSG Special Fissionable Material",
       "risk_tier": "HIGH_CONTROL",
-      "cas_numbers": ["15117-96-1"],
-      "isotopes": ["U-235", "U-233"],
-      "english_aliases": ["enriched uranium-235"],
-      "mandarin_aliases": ["铀-235", "铀235", "鈾-235", "濃縮鈾", "浓缩铀"]
+      "cas_numbers": [
+        "15117-96-1"
+      ],
+      "isotopes": [
+        "U-235",
+        "U-233"
+      ],
+      "english_aliases": [
+        "enriched uranium-235"
+      ]
     },
     {
       "id": "NSG-PU239",
       "canonical_name": "plutonium-239",
       "list_source": "NSG Special Fissionable Material",
       "risk_tier": "HIGH_CONTROL",
-      "cas_numbers": ["15117-48-3"],
-      "isotopes": ["Pu-239"],
-      "english_aliases": ["weapons-grade plutonium"],
-      "mandarin_aliases": ["钚-239", "钚239", "鈽-239"]
+      "cas_numbers": [
+        "15117-48-3"
+      ],
+      "isotopes": [
+        "Pu-239"
+      ],
+      "english_aliases": [
+        "weapons-grade plutonium"
+      ]
     },
     {
       "id": "NSG-TRITIUM",
       "canonical_name": "tritium",
       "list_source": "NSG Dual-Use Nuclear",
       "risk_tier": "NUCLEAR_TRIGGER",
-      "cas_numbers": ["10028-17-8"],
-      "isotopes": ["H-3"],
-      "english_aliases": ["hydrogen-3"],
-      "mandarin_aliases": ["氚", "氢-3"]
+      "cas_numbers": [
+        "10028-17-8"
+      ],
+      "isotopes": [
+        "H-3"
+      ],
+      "english_aliases": [
+        "hydrogen-3"
+      ]
     }
   ]
 }

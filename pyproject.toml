@@ -5,7 +5,7 @@ build-backend = "setuptools.build_meta"
 [project]
 name = "cbrn-chem-screen"
 version = "0.1.0"
-description = "Obfuscation-resistant chemical and nuclear screening guardrail combining RDKit molecular standardization, inorganic/actinide stoichiometry parsing, CAS validation, and English/Mandarin normalization."
+description = "Obfuscation-resistant chemical and nuclear screening guardrail combining RDKit molecular standardization, inorganic/actinide stoichiometry parsing, CAS validation, and Unicode/homoglyph normalization."
 readme = "README.md"
 requires-python = ">=3.9"
 license = {text = "MIT"}

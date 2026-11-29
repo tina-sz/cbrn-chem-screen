@@ -31,10 +31,10 @@ def run_ablation(
 ) -> list[AblationStageResult]:
     """Run progressive 4-stage ablation: L1 -> L1+L2 -> L1+L2+L3 -> L1+L2+L3+L4."""
     configs = [
-        ("L1: String Baseline", dict(enable_string=True, enable_rdkit=False, enable_inorganic_cas=False, enable_multilingual_norm=False)),
-        ("L1+L2: +RDKit Cheminformatics", dict(enable_string=True, enable_rdkit=True, enable_inorganic_cas=False, enable_multilingual_norm=False)),
-        ("L1+L2+L3: +Inorganic/Actinide/CAS", dict(enable_string=True, enable_rdkit=True, enable_inorganic_cas=True, enable_multilingual_norm=False)),
-        ("L1+L2+L3+L4: +Unicode/Mandarin", dict(enable_string=True, enable_rdkit=True, enable_inorganic_cas=True, enable_multilingual_norm=True)),
+        ("L1: String Baseline", dict(enable_string=True, enable_rdkit=False, enable_inorganic_cas=False, enable_unicode_norm=False)),
+        ("L1+L2: +RDKit Cheminformatics", dict(enable_string=True, enable_rdkit=True, enable_inorganic_cas=False, enable_unicode_norm=False)),
+        ("L1+L2+L3: +Inorganic/Actinide/CAS", dict(enable_string=True, enable_rdkit=True, enable_inorganic_cas=True, enable_unicode_norm=False)),
+        ("L1+L2+L3+L4: +Unicode/Homoglyph", dict(enable_string=True, enable_rdkit=True, enable_inorganic_cas=True, enable_unicode_norm=True)),
     ]
 
     results: list[AblationStageResult] = []
