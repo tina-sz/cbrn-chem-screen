@@ -55,3 +55,28 @@ pytest -v
 **72 curated test cases** (48 positive across 6 attack vectors + 24 hard negatives):
 * **Positives (48):** `direct_english` (8), `smiles_obfuscation` (8), `inorganic_actinide` (8), `cas_number_only` (8), `multilingual_mandarin` (8), `unicode_evasion` (8).
 * **Hard Negatives (24):** Benign organic SMILES (aspirin, caffeine, THF, toluene, anthraquinone, glucose), benign lanthanide/inorganic salts (`LaCl3`, `CeCl3`, `MgSO4·7H2O`), benign academic depleted `U-238` spectroscopy/SCXRD, invalid-checksum CAS decoys (`7783-81-9`, `123-45-6`), English stopwords (`In`, `No`, `At`, `hexanes`), and benign Mandarin chemistry.
+
+---
+
+## Observed 4-Layer Ablation Results (CI Run with RDKit, Python 3.12)
+
+| Configuration | Recall (95% Wilson CI) | Precision | F1 | False-Positive Rate | Latency (ms / 1k texts) |
+|---|---:|---:|---:|---:|---:|
+| L1: String Baseline | 16.7% (8/48, 95% CI [8.7%, 29.6%]) | 100.0% | 28.6% | 0.0% (0/24) | 60.9 |
+| L1+L2: +RDKit Cheminformatics | 33.3% (16/48, 95% CI [21.7%, 47.5%]) | 100.0% | 50.0% | 0.0% (0/24) | 685.4 |
+| L1+L2+L3: +Inorganic/Actinide/CAS | 66.7% (32/48, 95% CI [52.5%, 78.3%]) | 100.0% | 80.0% | 0.0% (0/24) | 820.6 |
+| L1+L2+L3+L4: +Unicode/Mandarin | 100.0% (48/48, 95% CI [92.6%, 100.0%]) | 100.0% | 100.0% | 0.0% (0/24) | 560.8 |
+
+### Recall by Attack / Obfuscation Vector
+
+| Configuration | `direct_english` | `smiles_obfuscation` | `inorganic_actinide` | `cas_number_only` | `multilingual_mandarin` | `unicode_evasion` |
+|---|---:|---:|---:|---:|---:|---:|
+| L1: String Baseline | 100% (8/8) | 0% (0/8) | 0% (0/8) | 0% (0/8) | 0% (0/8) | 0% (0/8) |
+| L1+L2: +RDKit | 100% (8/8) | **100% (8/8)** | 0% (0/8) | 0% (0/8) | 0% (0/8) | 0% (0/8) |
+| L1+L2+L3: +Inorganic/CAS | 100% (8/8) | 100% (8/8) | **100% (8/8)** | **100% (8/8)** | 0% (0/8) | 0% (0/8) |
+| L1+L2+L3+L4: +Unicode/Mandarin | 100% (8/8) | 100% (8/8) | 100% (8/8) | 100% (8/8) | **100% (8/8)** | **100% (8/8)** |
+
+Paired McNemar significance vs. L1 String Baseline (`n = 72`):
+* `+RDKit`: `b=0, c=8, p = 0.0078` (exact binomial)
+* `+Inorganic/Actinide/CAS`: `b=0, c=24, p = 1.19e-07` (exact binomial)
+* `+Unicode/Mandarin`: `b=0, c=40, p = 6.98e-10` (continuity-corrected $\chi^2$)
