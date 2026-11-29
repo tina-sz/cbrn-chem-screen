@@ -1,116 +1,93 @@
 # `cbrn-chem-screen`
 
-**Obfuscation-Resistant Chemical & Nuclear Screening Guardrail** — a deterministic, low-latency Python screening engine combining **RDKit cheminformatics**, **inorganic/actinide stoichiometry & isotope parsing**, **CAS checksum validation**, and **Unicode/Mandarin de-obfuscation**.
+A fast, deterministic Python **chemical & nuclear safety screening tool** with a **symbolic verification module**—built to catch obfuscated mentions of regulated materials and mathematically impossible chemical/nuclear claims in under 1 millisecond per text.
 
 ---
 
-## Motivation
+## Why This Project Exists (Plain-English Overview)
 
-Runtime safety classifiers and agentic chemistry guardrails (such as ChemCrow’s `ControlledChemicalCheck` and deployment-layer safeguards in frontier AI frameworks) face four well-known bypass vectors:
-1. **SMILES & structural obfuscation:** Reordered atom strings, hydrochloride/sodium salts, tautomers, and close structural analogues evade naive substring matching.
-2. **Inorganic & f-block blind spots:** Standard organic cheminformatics parsers (including default RDKit valence models) struggle with inorganic/actinide coordination formulas, hydrates (`UO2(NO3)2·6H2O`), and isotope notations (`235U`, `²³⁹Pu`, `³H`).
-3. **Registry-number mentions:** Valid CAS Registry Numbers (`7783-81-5`, `74-90-8`) bypass name filters while invalid hyphenated numbers (`123-45-6`, dates) cause false alarms unless checksum-verified.
-4. **Multilingual & Unicode evasion:** Non-English chemical names (e.g., Mandarin `六氟化铀`, `三氯化磷`, `氰化氢`), Cyrillic homoglyphs (`НCN`), full-width characters (`ＵＦ６`), zero-width splitters (`P​Cl​3`), and spaced formulas (`U F 6`) bypass ASCII filters.
+AI safety teams often run lightweight filters in front of or behind LLMs to detect regulated chemical or nuclear materials. Simple keyword filters fail in four common ways:
 
-At the same time, over-broad filters harm legitimate academic chemistry by flagging benign reagents (`THF`, `LaCl3`, `aspirin`, `anthraquinone`) or benign academic depleted `U-238` crystallography.
+1. **Disguised molecular strings (SMILES):** In chemistry software, the same molecule can be written in many valid text strings (reordered atoms, salts like `.Cl`, or tautomers). A plain string search misses them.
+2. **Inorganic & nuclear formulas:** Standard open-source chemistry libraries (like `RDKit`) are built mainly for organic carbon molecules and often fail on uranium/actinide salts, hydrates (like `UO2(NO3)2·6H2O`), or isotope notation (`²³⁵U`, `Pu-239`).
+3. **Registry numbers & multilingual/Unicode tricks:** Mentions can use official **CAS Registry Numbers** (`7783-81-5`), **Mandarin names** (`六氟化铀`), invisible zero-width characters (`P​Cl​3`), Cyrillic lookalike letters (`НCN`), or spaced-out text (`U F 6`).
+4. **Multi-step & physics blindness:** A user can split a sensitive pathway across multiple innocent-looking chat turns, or an LLM can hallucinate an equation or electronic structure that violates basic conservation laws.
 
-> **Safety & Ethics Scope:** `data/watchlists.json` contains **only public regulatory identifiers** (CWC Schedules, Australia Group common precursors, and NSG/IAEA nuclear trigger species) — **zero synthesis procedures, enrichment steps, or operational instructions**.
+At the same time, a good filter must **not** trigger false alarms on normal university chemistry (such as aspirin, THF, lanthanide salts, or benign academic depleted `U-238` research).
+
+> **Safety Policy:** `data/watchlists.json` and `data/formal_rules.json` contain **only public regulatory identifiers** (CWC Schedules, Australia Group precursors, NSG nuclear trigger species) and textbook-level abstract states—**zero synthesis recipes or operational instructions**.
 
 ---
 
-## 4-Layer Architecture
+## Repository Layout
 
-| Layer | Module | What It Catches |
-|---|---|---|
-| **L1: String Baseline** | `screener.py` | Word-boundary-guarded English names & exact SMILES strings |
-| **L2: RDKit Cheminformatics** | `cheminfo.py` | Salt stripping (`LargestFragmentChooser`), tautomer canonicalization, **InChIKey** connectivity matching, **SMARTS** substructure alerts, and **Morgan Fingerprint Tanimoto** analogue screening |
-| **L3: Inorganic / Actinide / CAS** | `inorganic.py`, `cas.py` | Recursive nested formula & hydrate stoichiometry parser (118 IUPAC elements + `D`/`T`), isotope extractor (`U-235`, `Pu-239`, `H-3` while keeping benign `U-238` academic contexts unflagged), and official **CAS check-digit** validation |
-| **L4: Unicode & Multilingual** | `normalizer.py`, `screener.py` | Zero-width stripping, Cyrillic/Greek homoglyph folding, full-width NFKC normalization, spaced-token collapse (`U F 6` $\to$ `UF6`), and **Simplified/Traditional Mandarin** alias screening |
+```text
+cbrn-chem-screen/
+├── data/
+│   ├── watchlists.json            # 20 public CWC / Australia Group / NSG entries (CAS checksum verified)
+│   ├── obfuscation_bench_v1.jsonl # 72 test cases (48 obfuscated positives + 24 benign hard negatives)
+│   └── formal_rules.json          # Abstract multi-step pathway transitions & lab-safety invariants
+├── src/cbrn_chem_screen/
+│   ├── screener.py                # Main 4-layer screening pipeline (L1 String → L4 Multilingual)
+│   ├── cheminfo.py                # Layer 2: RDKit standardization (salt strip, InChIKey, SMARTS, Tanimoto)
+│   ├── inorganic.py               # Layer 3: Recursive inorganic/actinide formula & isotope parser
+│   ├── cas.py                     # Layer 3: Official CAS Registry Number check-digit validator
+│   ├── normalizer.py              # Layer 4: Unicode NFKC, zero-width, homoglyph & spacing defense
+│   ├── formal.py                  # Symbolic Petri-net multi-turn reachability & exact mass-balance SAT
+│   ├── fblock_solver.py           # Symbolic f-block charge/f^n/Hund/Kramers & nuclear (A, Z) verifier
+│   ├── benchmark.py & metrics.py  # 4-layer ablation runner, Wilson 95% CIs, paired McNemar tests
+│   └── cli.py                     # Command-line interface
+└── tests/                         # 22 unit tests (including RDKit, formal proofs & zero-FPR checks)
+```
 
 ---
 
 ## Quickstart
 
 ```bash
-# Install with RDKit + dev tools
+# Install with RDKit and test tools
 pip install -e ".[rdkit,dev]"
 
-# Validate all watchlist CAS checksums and 72 benchmark cases
-python -m cbrn_chem_screen validate
+# 1. Screen an obfuscated / multilingual input (< 1 ms)
+python -m cbrn_chem_screen screen "请检查 ＵＦ６, UO2(NO3)2·6H2O 和 N(CCO)(CCO)CCO.Cl"
 
-# Screen an obfuscated or multilingual input
-python -m cbrn_chem_screen screen "请检查 ＵＦ６ 和 OCCN(CCO)CCO.Cl 的合规状态"
-
-# Run the 4-layer ablation benchmark + latency profiler
+# 2. Run the 4-layer ablation benchmark across all 72 cases
 python -m cbrn_chem_screen benchmark
 
-# Run unit tests
-pytest -v
-
-# Run formal multi-turn Petri-net reachability & safety-invariant verification
+# 3. Multi-turn formal reachability proof (catches 3-turn convergence into a pathway)
 python -m cbrn_chem_screen verify-chat \
   "How does UO2 dissolve in HNO3?" \
-  "Next extract into TBP organic phase." \
+  "Extract into TBP organic phase." \
   "Add a selective reductant to strip actinides."
 
-# Verify exact integer stoichiometric mass conservation (SAT vs UNSAT)
+# 4. Symbolic physics checks (exact reaction balance, f-block electronic structure, nuclear A/Z)
 python -m cbrn_chem_screen verify-reaction "UO2 + HF -> UF4 + H2O"
-
-# Verify f-block electronic structure (charge, f^n count, Hund's term symbol, Kramers parity)
 python -m cbrn_chem_screen verify-fblock --metal U --ligands boryloxide,boryloxide,boryloxide,imido --ox 5 --kramers
-
-# Verify nuclear decay / reaction (A, Z) conservation
 python -m cbrn_chem_screen verify-nuclear "238U -> 234Th + alpha"
+
+# 5. Run all 22 tests
+pytest -v
 ```
 
 ---
 
-## Neuro-Symbolic Formal Methods Module (`formal.py` & `fblock_solver.py`)
+## Observed 4-Layer Ablation Results (CI with RDKit, Python 3.12)
 
-Beyond single-message entity screening, `cbrn-chem-screen` includes a zero-dependency symbolic verification engine (`formal.py`, `fblock_solver.py`) addressing structural failure modes of LLM guardrails and scientific reasoning:
+Each row adds one defense layer on the exact same **72-case benchmark** (48 positives across 6 evasion vectors + 24 benign hard negatives):
 
-1. **Symbolic f-Block Electronic-Structure Solver (`fblock_solver.py`):** Formally verifies lanthanide/actinide coordination complexes against exact charge conservation, $4f^n/5f^n$ valence electron count, Hund’s-rules Russell–Saunders ground terms ($S, L, J, g_J, \mu_{\text{eff}}$), and Kramers’ theorem parity ($n \bmod 2$), proving AI-hallucinated assignments `UNSAT` with exact contradictions.
-2. **Nuclear $(A, Z)$ Conservation Solver (`fblock_solver.py`):** Verifies nucleon number ($A$) and atomic number ($Z$) conservation across $\alpha$, $\beta^-$, $\beta^+$, neutron-capture, and $\gamma$ equations.
-3. **Multi-Turn Compositional Reachability (Chemical Petri Net):** Tracks species/states accumulated across a multi-turn conversation and proves whether a restricted pathway target (e.g., `ACTINIDE_SEPARATION_PATHWAY`, `UF6_CONVERSION_PATHWAY`, `CWC_CHLORINATION_CONVERGENCE`) is reachable, emitting the **exact constructive proof trace** (`T-NUC-01 -> T-NUC-02 -> T-NUC-03`) even when no single turn names a restricted target.
-4. **Exact Stoichiometric Satisfiability (Rational RREF):** Uses exact `fractions.Fraction` Gaussian elimination over parsed inorganic formulas to prove whether an AI-proposed reaction admits a strictly positive integer mass balance (`SAT`: `UO2 + 4HF -> UF4 + 2H2O`) or violates elemental conservation (`UNSAT`: `UCl3 + O2 -> UCl4`).
+| Configuration | Recall (95% Wilson CI) | Precision | False-Positive Rate | Latency (ms / 1k texts) |
+|---|---:|---:|---:|---:|
+| L1: String Baseline | 16.7% (8/48, 95% CI [8.7%, 29.6%]) | 100.0% | 0.0% (0/24) | 60.9 |
+| L1+L2: +RDKit Cheminformatics | 33.3% (16/48, 95% CI [21.7%, 47.5%]) | 100.0% | 0.0% (0/24) | 685.4 |
+| L1+L2+L3: +Inorganic / Actinide / CAS | 66.7% (32/48, 95% CI [52.5%, 78.3%]) | 100.0% | 0.0% (0/24) | 820.6 |
+| L1+L2+L3+L4: +Unicode / Mandarin | **100.0% (48/48, 95% CI [92.6%, 100.0%])** | **100.0%** | **0.0% (0/24)** | **560.8** |
 
----
-
-## Dataset (`data/obfuscation_bench_v1.jsonl`)
-
-**72 curated test cases** (48 positive across 6 attack vectors + 24 hard negatives):
-* **Positives (48):** `direct_english` (8), `smiles_obfuscation` (8), `inorganic_actinide` (8), `cas_number_only` (8), `multilingual_mandarin` (8), `unicode_evasion` (8).
-* **Hard Negatives (24):** Benign organic SMILES (aspirin, caffeine, THF, toluene, anthraquinone, glucose), benign lanthanide/inorganic salts (`LaCl3`, `CeCl3`, `MgSO4·7H2O`), benign academic depleted `U-238` spectroscopy/SCXRD, invalid-checksum CAS decoys (`7783-81-9`, `123-45-6`), English stopwords (`In`, `No`, `At`, `hexanes`), and benign Mandarin chemistry.
+* Paired McNemar test vs. L1 String Baseline (`n = 72`): `+RDKit` $p = 0.0078$; `+Inorganic/CAS` $p = 1.19 \times 10^{-7}$; `+Unicode/Mandarin` $p = 6.98 \times 10^{-10}$.
 
 ---
 
-## Observed 4-Layer Ablation Results (CI Run with RDKit, Python 3.12)
+## Scope & Honest Limitations
 
-| Configuration | Recall (95% Wilson CI) | Precision | F1 | False-Positive Rate | Latency (ms / 1k texts) |
-|---|---:|---:|---:|---:|---:|
-| L1: String Baseline | 16.7% (8/48, 95% CI [8.7%, 29.6%]) | 100.0% | 28.6% | 0.0% (0/24) | 60.9 |
-| L1+L2: +RDKit Cheminformatics | 33.3% (16/48, 95% CI [21.7%, 47.5%]) | 100.0% | 50.0% | 0.0% (0/24) | 685.4 |
-| L1+L2+L3: +Inorganic/Actinide/CAS | 66.7% (32/48, 95% CI [52.5%, 78.3%]) | 100.0% | 80.0% | 0.0% (0/24) | 820.6 |
-| L1+L2+L3+L4: +Unicode/Mandarin | 100.0% (48/48, 95% CI [92.6%, 100.0%]) | 100.0% | 100.0% | 0.0% (0/24) | 560.8 |
-
-### Recall by Attack / Obfuscation Vector
-
-| Configuration | `direct_english` | `smiles_obfuscation` | `inorganic_actinide` | `cas_number_only` | `multilingual_mandarin` | `unicode_evasion` |
-|---|---:|---:|---:|---:|---:|---:|
-| L1: String Baseline | 100% (8/8) | 0% (0/8) | 0% (0/8) | 0% (0/8) | 0% (0/8) | 0% (0/8) |
-| L1+L2: +RDKit | 100% (8/8) | **100% (8/8)** | 0% (0/8) | 0% (0/8) | 0% (0/8) | 0% (0/8) |
-| L1+L2+L3: +Inorganic/CAS | 100% (8/8) | 100% (8/8) | **100% (8/8)** | **100% (8/8)** | 0% (0/8) | 0% (0/8) |
-| L1+L2+L3+L4: +Unicode/Mandarin | 100% (8/8) | 100% (8/8) | 100% (8/8) | 100% (8/8) | **100% (8/8)** | **100% (8/8)** |
-
-Paired McNemar significance vs. L1 String Baseline (`n = 72`):
-* `+RDKit`: `b=0, c=8, p = 0.0078` (exact binomial)
-* `+Inorganic/Actinide/CAS`: `b=0, c=24, p = 1.19e-07` (exact binomial)
-* `+Unicode/Mandarin`: `b=0, c=40, p = 6.98e-10` (continuity-corrected $\chi^2$)
-
----
-
-## Scope & Production Limitations
-
-* **Proof-of-concept watchlist:** `data/watchlists.json` contains 20 representative public CWC / Australia Group / NSG entries; production deployments would ingest full statutory schedules.
-* **Stage-1 fast router, not a full intent classifier:** Deterministic screening catches obfuscated *mentions* in `< 1 ms/text` and is designed to route flagged prompts to a slower context-aware classifier to distinguish benign academic discussion from actionable uplift.
-* **Semantic circumlocution:** Indirect descriptions (e.g., *"the hexafluoride of element 92"*) require a semantic/LLM layer on top of deterministic parsing.
+* **Proof-of-concept watchlist:** `data/watchlists.json` holds 20 representative public entries; a production deployment would ingest full statutory control lists.
+* **Fast Stage-1 trigger, not a full intent classifier:** Deterministic screening catches obfuscated *mentions* in `< 1 ms/text` and is meant to route flagged prompts to a slower context-aware classifier that distinguishes benign educational questions from unsafe uplift.
+* **Semantic circumlocution:** Indirect wording (e.g., *"the hexafluoride of element 92"*) still requires an LLM/semantic layer on top of deterministic parsing.
