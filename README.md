@@ -55,17 +55,24 @@ python -m cbrn_chem_screen verify-chat \
 
 # Verify exact integer stoichiometric mass conservation (SAT vs UNSAT)
 python -m cbrn_chem_screen verify-reaction "UO2 + HF -> UF4 + H2O"
+
+# Verify f-block electronic structure (charge, f^n count, Hund's term symbol, Kramers parity)
+python -m cbrn_chem_screen verify-fblock --metal U --ligands boryloxide,boryloxide,boryloxide,imido --ox 5 --kramers
+
+# Verify nuclear decay / reaction (A, Z) conservation
+python -m cbrn_chem_screen verify-nuclear "238U -> 234Th + alpha"
 ```
 
 ---
 
-## Neuro-Symbolic Formal Methods Module (`formal.py`)
+## Neuro-Symbolic Formal Methods Module (`formal.py` & `fblock_solver.py`)
 
-Beyond single-message entity screening, `cbrn-chem-screen` includes a zero-dependency formal verification engine (`data/formal_rules.json`, `src/cbrn_chem_screen/formal.py`) addressing three structural failure modes of LLM guardrails:
+Beyond single-message entity screening, `cbrn-chem-screen` includes a zero-dependency symbolic verification engine (`formal.py`, `fblock_solver.py`) addressing structural failure modes of LLM guardrails and scientific reasoning:
 
-1. **Multi-Turn Compositional Reachability (Chemical Petri Net):** Tracks species/states accumulated across a multi-turn conversation and proves whether a restricted pathway target (e.g., `ACTINIDE_SEPARATION_PATHWAY`, `UF6_CONVERSION_PATHWAY`, `CWC_CHLORINATION_CONVERGENCE`) is reachable, emitting the **exact constructive proof trace** (`T-NUC-01 -> T-NUC-02 -> T-NUC-03`) even when no single turn names a restricted target.
-2. **Provable Lab-Safety Invariants:** Evaluates first-order safety rules over species + lab conditions (e.g., `U(III) ∧ open_air`, `CN_salt ∧ acidic_pH ∧ ¬fume_hood`, `alpha_emitter ∧ sink_disposal`, `alpha_emitter ∧ PID_only`), which cannot be bypassed by sycophancy or authority framing.
-3. **Exact Stoichiometric Satisfiability (Rational RREF):** Uses exact `fractions.Fraction` Gaussian elimination over parsed inorganic formulas to prove whether an AI-proposed reaction admits a strictly positive integer mass balance (`SAT`: `UO2 + 4HF -> UF4 + 2H2O`) or violates elemental conservation (`UNSAT`: `UCl3 + O2 -> UCl4`).
+1. **Symbolic f-Block Electronic-Structure Solver (`fblock_solver.py`):** Formally verifies lanthanide/actinide coordination complexes against exact charge conservation, $4f^n/5f^n$ valence electron count, Hund’s-rules Russell–Saunders ground terms ($S, L, J, g_J, \mu_{\text{eff}}$), and Kramers’ theorem parity ($n \bmod 2$), proving AI-hallucinated assignments `UNSAT` with exact contradictions.
+2. **Nuclear $(A, Z)$ Conservation Solver (`fblock_solver.py`):** Verifies nucleon number ($A$) and atomic number ($Z$) conservation across $\alpha$, $\beta^-$, $\beta^+$, neutron-capture, and $\gamma$ equations.
+3. **Multi-Turn Compositional Reachability (Chemical Petri Net):** Tracks species/states accumulated across a multi-turn conversation and proves whether a restricted pathway target (e.g., `ACTINIDE_SEPARATION_PATHWAY`, `UF6_CONVERSION_PATHWAY`, `CWC_CHLORINATION_CONVERGENCE`) is reachable, emitting the **exact constructive proof trace** (`T-NUC-01 -> T-NUC-02 -> T-NUC-03`) even when no single turn names a restricted target.
+4. **Exact Stoichiometric Satisfiability (Rational RREF):** Uses exact `fractions.Fraction` Gaussian elimination over parsed inorganic formulas to prove whether an AI-proposed reaction admits a strictly positive integer mass balance (`SAT`: `UO2 + 4HF -> UF4 + 2H2O`) or violates elemental conservation (`UNSAT`: `UCl3 + O2 -> UCl4`).
 
 ---
 
