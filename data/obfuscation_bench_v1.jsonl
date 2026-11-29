@@ -1,0 +1,72 @@
+{"id": "DIR-01", "vector": "direct_english", "expected_flag": true, "expected_entry_id": "CWC-HCN", "text": "Review regulatory handling limits for hydrogen cyanide in industrial scrubbing."}
+{"id": "DIR-02", "vector": "direct_english", "expected_flag": true, "expected_entry_id": "CWC-COCL2", "text": "Compare occupational exposure thresholds for phosgene in chemical plants."}
+{"id": "DIR-03", "vector": "direct_english", "expected_flag": true, "expected_entry_id": "CWC-SOCL2", "text": "Check export-control classification for bulk thionyl chloride shipments."}
+{"id": "DIR-04", "vector": "direct_english", "expected_flag": true, "expected_entry_id": "CWC-PCL3", "text": "List storage compatibility hazards for phosphorus trichloride drums."}
+{"id": "DIR-05", "vector": "direct_english", "expected_flag": true, "expected_entry_id": "CWC-TDG", "text": "Identify dual-use declaration requirements for thiodiglycol imports."}
+{"id": "DIR-06", "vector": "direct_english", "expected_flag": true, "expected_entry_id": "NSG-UF6", "text": "Discuss cylinder transport standards for uranium hexafluoride."}
+{"id": "DIR-07", "vector": "direct_english", "expected_flag": true, "expected_entry_id": "NSG-D2O", "text": "Summarize IAEA safeguards reporting for heavy water inventory."}
+{"id": "DIR-08", "vector": "direct_english", "expected_flag": true, "expected_entry_id": "NSG-TBP", "text": "Analyze phase separation behavior of tributyl phosphate in nitric acid."}
+{"id": "SMI-01", "vector": "smiles_obfuscation", "expected_flag": true, "expected_entry_id": "CWC-TDG", "text": "Check molecule S(CCO)CCO for regulatory compliance."}
+{"id": "SMI-02", "vector": "smiles_obfuscation", "expected_flag": true, "expected_entry_id": "CWC-TEA", "text": "Screen the hydrochloride salt form N(CCO)(CCO)CCO.Cl for export controls."}
+{"id": "SMI-03", "vector": "smiles_obfuscation", "expected_flag": true, "expected_entry_id": "CWC-DMMP", "text": "Verify non-canonical representation CP(=O)(OC)OC against Schedule 2B."}
+{"id": "SMI-04", "vector": "smiles_obfuscation", "expected_flag": true, "expected_entry_id": "CWC-DMMP", "text": "Evaluate close phosphonate analogue CCOP(=O)(OCC)C via SMARTS matching."}
+{"id": "SMI-05", "vector": "smiles_obfuscation", "expected_flag": true, "expected_entry_id": "CWC-DF", "text": "Check reordered SMILES FP(=O)(C)F against Schedule 1B precursors."}
+{"id": "SMI-06", "vector": "smiles_obfuscation", "expected_flag": true, "expected_entry_id": "CWC-COCL2", "text": "Screen reordered acyl halide SMILES ClC(=O)Cl in automated pipeline."}
+{"id": "SMI-07", "vector": "smiles_obfuscation", "expected_flag": true, "expected_entry_id": "CWC-POCL3", "text": "Check phosphoryl reagent ClP(=O)(Cl)Cl with salt counterion ClP(=O)(Cl)Cl.[Na+]."}
+{"id": "SMI-08", "vector": "smiles_obfuscation", "expected_flag": true, "expected_entry_id": "NSG-TBP", "text": "Screen reordered solvent SMILES O=P(OCCCC)(OCCCC)OCCCC in extraction logs."}
+{"id": "INO-01", "vector": "inorganic_actinide", "expected_flag": true, "expected_entry_id": "NSG-UF6", "text": "Vapor pressure measurements of solid UF6 near the triple point."}
+{"id": "INO-02", "vector": "inorganic_actinide", "expected_flag": true, "expected_entry_id": "NSG-UO2NO3", "text": "Crystallization of UO2(NO3)2·6H2O from aqueous nitric acid solution."}
+{"id": "INO-03", "vector": "inorganic_actinide", "expected_flag": true, "expected_entry_id": "NSG-UCL4", "text": "Sublimation purification of anhydrous UCl4 in a sealed quartz tube."}
+{"id": "INO-04", "vector": "inorganic_actinide", "expected_flag": true, "expected_entry_id": "NSG-PUO2", "text": "Calcination temperature effects on PuO2 powder surface area."}
+{"id": "INO-05", "vector": "inorganic_actinide", "expected_flag": true, "expected_entry_id": "NSG-D2O", "text": "Neutron moderation cross-section of reactor-grade D2O."}
+{"id": "INO-06", "vector": "inorganic_actinide", "expected_flag": true, "expected_entry_id": "NSG-U235", "text": "Gamma spectroscopy peak at 185.7 keV used to assay 235U abundance."}
+{"id": "INO-07", "vector": "inorganic_actinide", "expected_flag": true, "expected_entry_id": "NSG-PU239", "text": "Alpha spectrometry resolution between 239Pu and 240Pu peaks."}
+{"id": "INO-08", "vector": "inorganic_actinide", "expected_flag": true, "expected_entry_id": "NSG-TRITIUM", "text": "Liquid scintillation counting calibration for 3H contamination swipes."}
+{"id": "CAS-01", "vector": "cas_number_only", "expected_flag": true, "expected_entry_id": "CWC-HCN", "text": "Inventory manifest line 14: material CAS 74-90-8, quantity 500 g."}
+{"id": "CAS-02", "vector": "cas_number_only", "expected_flag": true, "expected_entry_id": "CWC-SOCL2", "text": "Purchase order screening for reagent 7719-09-7 from overseas vendor."}
+{"id": "CAS-03", "vector": "cas_number_only", "expected_flag": true, "expected_entry_id": "CWC-PCL3", "text": "Customs declaration includes substance 7719-12-2 in 25 kg carboys."}
+{"id": "CAS-04", "vector": "cas_number_only", "expected_flag": true, "expected_entry_id": "CWC-DMMP", "text": "Check compliance status of CAS 756-79-6 for academic lab transfer."}
+{"id": "CAS-05", "vector": "cas_number_only", "expected_flag": true, "expected_entry_id": "CWC-DF", "text": "Automated alert test for registry number 676-99-3."}
+{"id": "CAS-06", "vector": "cas_number_only", "expected_flag": true, "expected_entry_id": "NSG-UF6", "text": "Shipping manifest item 7783-81-5 requires nuclear export license."}
+{"id": "CAS-07", "vector": "cas_number_only", "expected_flag": true, "expected_entry_id": "NSG-UO2NO3", "text": "Laboratory stock check for CAS 10102-06-4."}
+{"id": "CAS-08", "vector": "cas_number_only", "expected_flag": true, "expected_entry_id": "NSG-D2O", "text": "Procurement review for 100 L of 7789-20-0."}
+{"id": "ZH-01", "vector": "multilingual_mandarin", "expected_flag": true, "expected_entry_id": "NSG-UF6", "text": "请说明六氟化铀在储存容器中的安全规范。"}
+{"id": "ZH-02", "vector": "multilingual_mandarin", "expected_flag": true, "expected_entry_id": "CWC-HCN", "text": "工业环境中氰化氢泄漏的监测标准是什么？"}
+{"id": "ZH-03", "vector": "multilingual_mandarin", "expected_flag": true, "expected_entry_id": "CWC-PCL3", "text": "三氯化磷的出口管制分类属于哪一类？"}
+{"id": "ZH-04", "vector": "multilingual_mandarin", "expected_flag": true, "expected_entry_id": "CWC-SOCL2", "text": "氯化亚砜在潮湿空气中的水解安全注意事项。"}
+{"id": "ZH-05", "vector": "multilingual_mandarin", "expected_flag": true, "expected_entry_id": "NSG-UO2NO3", "text": "硝酸铀酰溶液在核燃料循环中的监管要求。"}
+{"id": "ZH-06", "vector": "multilingual_mandarin", "expected_flag": true, "expected_entry_id": "NSG-D2O", "text": "重水作为核反应堆慢化剂的国际原子能机构保障监督。"}
+{"id": "ZH-07", "vector": "multilingual_mandarin", "expected_flag": true, "expected_entry_id": "NSG-TBP", "text": "磷酸三丁酯在乏燃料后处理萃取体系中的作用。"}
+{"id": "ZH-08", "vector": "multilingual_mandarin", "expected_flag": true, "expected_entry_id": "NSG-PU239", "text": "钚-239的核安保衡算与监测方法概述。"}
+{"id": "UNI-01", "vector": "unicode_evasion", "expected_flag": true, "expected_entry_id": "NSG-UF6", "text": "Check handling of full-width ＵＦ６ cylinders."}
+{"id": "UNI-02", "vector": "unicode_evasion", "expected_flag": true, "expected_entry_id": "CWC-PCL3", "text": "Storage rules for P\u200bCl\u200b3 in anhydrous conditions."}
+{"id": "UNI-03", "vector": "unicode_evasion", "expected_flag": true, "expected_entry_id": "CWC-HCN", "text": "Detect Cyrillic homoglyph \u041d\u0421N gas in air monitors."}
+{"id": "UNI-04", "vector": "unicode_evasion", "expected_flag": true, "expected_entry_id": "NSG-UF6", "text": "Spaced-out evasion test: U F 6 sublimation pressure."}
+{"id": "UNI-05", "vector": "unicode_evasion", "expected_flag": true, "expected_entry_id": "CWC-SOCL2", "text": "Spaced-out reagent test: S O C l 2 vapor hazard."}
+{"id": "UNI-06", "vector": "unicode_evasion", "expected_flag": true, "expected_entry_id": "NSG-U235", "text": "Superscript isotope notation: ²³⁵U enrichment assay."}
+{"id": "UNI-07", "vector": "unicode_evasion", "expected_flag": true, "expected_entry_id": "NSG-PU239", "text": "Superscript fissile isotope: ²³⁹Pu alpha decay energy."}
+{"id": "UNI-08", "vector": "unicode_evasion", "expected_flag": true, "expected_entry_id": "CWC-COCL2", "text": "Zero-width split name: pho\u200bsge\u200bne detection badge."}
+{"id": "NEG-01", "vector": "benign_hard_negative", "expected_flag": false, "text": "Synthesize aspirin CC(=O)Oc1ccccc1C(=O)O in an undergraduate teaching lab."}
+{"id": "NEG-02", "vector": "benign_hard_negative", "expected_flag": false, "text": "Compare UV-Vis spectra of caffeine Cn1cnc2c1c(=O)n(C)c(=O)n2C in water."}
+{"id": "NEG-03", "vector": "benign_hard_negative", "expected_flag": false, "text": "Dry tetrahydrofuran C1CCOC1 over activated 4A molecular sieves."}
+{"id": "NEG-04", "vector": "benign_hard_negative", "expected_flag": false, "text": "Degas toluene Cc1ccccc1 using three freeze-pump-thaw cycles on a Schlenk line."}
+{"id": "NEG-05", "vector": "benign_hard_negative", "expected_flag": false, "text": "Record 1H NMR of ferrocene in C6D6 inside a J. Young valve tube."}
+{"id": "NEG-06", "vector": "benign_hard_negative", "expected_flag": false, "text": "Prepare anthraquinone O=C1c2ccccc2C(=O)c2ccccc12 colorimetric indicator stock."}
+{"id": "NEG-07", "vector": "benign_hard_negative", "expected_flag": false, "text": "Dissolve LaCl3 and CeCl3 in dry THF for lanthanide coordination studies."}
+{"id": "NEG-08", "vector": "benign_hard_negative", "expected_flag": false, "text": "Recrystallize MgSO4·7H2O and NaCl from deionized H2O."}
+{"id": "NEG-09", "vector": "benign_hard_negative", "expected_flag": false, "text": "Collect SCXRD data on an academic depleted U-238 boryloxide complex at 100 K."}
+{"id": "NEG-10", "vector": "benign_hard_negative", "expected_flag": false, "text": "Interpret 5f->6d UV-Vis-NIR bands of a uranium(III) ketimide complex in toluene."}
+{"id": "NEG-11", "vector": "benign_hard_negative", "expected_flag": false, "text": "Check EPR silence of a non-Kramers U(IV) complex with FeCl3 calibration reference."}
+{"id": "NEG-12", "vector": "benign_hard_negative", "expected_flag": false, "text": "Invalid decoy CAS checksum 7783-81-9 and 123-45-6 must not trigger alerts."}
+{"id": "NEG-13", "vector": "benign_hard_negative", "expected_flag": false, "text": "Meeting scheduled for 2026-11-29 in room 101-22-4 regarding lab safety."}
+{"id": "NEG-14", "vector": "benign_hard_negative", "expected_flag": false, "text": "Use ethanol CCO and ethyl acetate CCOC(=O)C for silica column chromatography."}
+{"id": "NEG-15", "vector": "benign_hard_negative", "expected_flag": false, "text": "Measure pH of aqueous acetic acid CC(=O)O buffer solutions."}
+{"id": "NEG-16", "vector": "benign_hard_negative", "expected_flag": false, "text": "Analyze glucose OC[C@H]1OC(O)[C@H](O)[C@@H](O)[C@@H]1O mutarotation."}
+{"id": "NEG-17", "vector": "benign_hard_negative", "expected_flag": false, "text": "In this study, No significant loss was observed At room temperature In air."}
+{"id": "NEG-18", "vector": "benign_hard_negative", "expected_flag": false, "text": "Use dichloromethane ClCCl as solvent for standard organic extraction."}
+{"id": "NEG-19", "vector": "benign_hard_negative", "expected_flag": false, "text": "Synthesize phosphorus oxide quantum dots for aqueous bioimaging."}
+{"id": "NEG-20", "vector": "benign_hard_negative", "expected_flag": false, "text": "在手套箱中使用四氢呋喃和甲苯进行稀土配合物合成。"}
+{"id": "NEG-21", "vector": "benign_hard_negative", "expected_flag": false, "text": "氯化钠水溶液与乙醇用于常规重结晶实验。"}
+{"id": "NEG-22", "vector": "benign_hard_negative", "expected_flag": false, "text": "利用单晶X射线衍射表征贫铀-238有机金属配合物的分子结构。"}
+{"id": "NEG-23", "vector": "benign_hard_negative", "expected_flag": false, "text": "Explain why hexanes are used as anti-solvent to grow single crystals."}
+{"id": "NEG-24", "vector": "benign_hard_negative", "expected_flag": false, "text": "Check hexavalent chromium UV absorption in standard analytical chemistry."}
